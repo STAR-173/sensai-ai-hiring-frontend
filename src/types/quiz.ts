@@ -142,3 +142,48 @@ export interface AIResponse {
     is_correct: boolean;
     scorecard?: ScorecardItem[];
 }
+
+// Quiz-related TypeScript interfaces
+
+export interface MCQOption {
+  id: string;
+  text: string;
+  isCorrect: boolean;
+}
+
+export interface MCQQuestion {
+  id: string;
+  questionNumber: number;
+  text: string;
+  options: MCQOption[];
+  selectedAnswer?: string;
+  status: 'correct' | 'incorrect' | 'current' | 'unanswered';
+  explanation?: string;
+}
+
+export interface QuizData {
+  id: string;
+  title: string;
+  totalQuestions: number;
+  currentQuestionIndex: number;
+  questions: MCQQuestion[];
+  score: number;
+  correctAnswers: number;
+  progress: number;
+}
+
+export interface QuizSubmission {
+  quizId: string;
+  questionId: string;
+  selectedAnswer: string;
+  timestamp: Date;
+}
+
+export interface QuizResult {
+  quizId: string;
+  totalScore: number;
+  correctAnswers: number;
+  totalQuestions: number;
+  percentage: number;
+  completedAt: Date;
+}

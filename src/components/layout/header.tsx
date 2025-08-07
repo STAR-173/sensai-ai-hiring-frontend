@@ -252,43 +252,110 @@ export function Header({
 
 
                     {/* Profile dropdown */}
-                    <div className="relative" ref={profileMenuRef}>
-                        <button
-                            className="w-10 h-10 rounded-full bg-purple-700 flex items-center justify-center hover:bg-purple-600 transition-colors focus:outline-none focus:ring-0 focus:border-0 cursor-pointer"
-                            onClick={toggleProfileMenu}
-                        >
-                            <span className="text-white font-medium">{getInitials()}</span>
-                        </button>
-
-                        {/* Profile dropdown menu */}
-                        {profileMenuOpen && (
-                            <div className="absolute right-0 mt-2 w-64 bg-[#111111] rounded-md shadow-lg py-1 z-10">
-                                <div className="px-4 py-3 border-b border-gray-800">
-                                    <div className="flex items-center">
-                                        <div className="w-10 h-10 rounded-full bg-purple-700 flex items-center justify-center mr-3">
-                                            <span className="text-white font-medium">{getInitials()}</span>
-                                        </div>
-                                        <div>
-                                            <div className="text-sm font-medium">{session?.user?.name || "User"}</div>
-                                            <div className="text-xs text-gray-400">{session?.user?.email || "user@example.com"}</div>
-                                        </div>
-                                    </div>
+                    {session && (
+                        <div className="relative" ref={profileMenuRef}>
+                            <button
+                                onClick={toggleProfileMenu}
+                                className="flex items-center space-x-2 text-gray-700 dark:text-gray-300 focus:outline-none"
+                                aria-expanded={profileMenuOpen}
+                                aria-haspopup="true"
+                            >
+                                <span className="sr-only">Open user menu</span>
+                                <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm font-semibold text-gray-800 dark:text-white">
+                                    {getInitials()}
                                 </div>
+                                <ChevronDown
+                                    className={`h-4 w-4 transform transition-transform ${
+                                        profileMenuOpen ? "rotate-180" : "rotate-0"
+                                    }`}
+                                />
+                            </button>
 
-                                <div className="border-t border-gray-800 py-1">
+                            {profileMenuOpen && (
+                                <div
+                                    className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-50"
+                                    role="menu"
+                                    aria-orientation="vertical"
+                                    aria-labelledby="user-menu-button"
+                                    tabIndex={-1}
+                                >
+                                    <Link
+                                        href="/me/profile"
+                                        className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                        role="menuitem"
+                                        tabIndex={-1}
+                                        id="user-menu-item-0"
+                                        onClick={() => setProfileMenuOpen(false)}
+                                    >
+                                        Your Profile
+                                    </Link>
+                                    {hasOwnedSchool && (
+                                        <Link
+                                            href={`/school/admin/${schoolId}`}
+                                            className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                            role="menuitem"
+                                            tabIndex={-1}
+                                            onClick={() => setProfileMenuOpen(false)}
+                                        >
+                                            Admin Dashboard
+                                        </Link>
+                                    )}
+                                                        {hasOwnedSchool && (
+                      <Link
+                        href="/dashboard/hiring/candidates/new"
+                        className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                        role="menuitem"
+                        tabIndex={-1}
+                        onClick={() => setProfileMenuOpen(false)}
+                      >
+                        New Candidate Application
+                      </Link>
+                    )}
+                                         {hasOwnedSchool && (
+                       <Link
+                         href="/dashboard/hiring/assessments"
+                         className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                         role="menuitem"
+                         tabIndex={-1}
+                         onClick={() => setProfileMenuOpen(false)}
+                       >
+                         Assessment Selection
+                       </Link>
+                     )}
+                                           {hasOwnedSchool && (
+                        <Link
+                          href="/dashboard/hiring/candidates/1"
+                          className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          role="menuitem"
+                          tabIndex={-1}
+                          onClick={() => setProfileMenuOpen(false)}
+                        >
+                          Candidate Profile
+                        </Link>
+                      )}
+                      {hasOwnedSchool && (
+                        <Link
+                          href="/dashboard/medical-quiz"
+                          className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                          role="menuitem"
+                          tabIndex={-1}
+                          onClick={() => setProfileMenuOpen(false)}
+                        >
+                          Medical Quiz
+                        </Link>
+                      )}
                                     <button
                                         onClick={handleLogout}
-                                        className="flex w-full items-center text-left px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 cursor-pointer"
+                                        className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                        role="menuitem"
+                                        tabIndex={-1}
                                     >
-                                        <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                                        </svg>
-                                        Logout
+                                        Sign out
                                     </button>
                                 </div>
-                            </div>
-                        )}
-                    </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
 

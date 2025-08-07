@@ -7,6 +7,8 @@ import { useSession } from "next-auth/react";
 import { useCourses, useSchools, Course as ApiCourse } from "@/lib/api";
 import CourseCard from "@/components/CourseCard";
 import CreateCourseDialog from "@/components/CreateCourseDialog";
+import { Button } from "@/components/ui/button";
+import { UserPlus } from "lucide-react";
 
 export default function Home() {
   const router = useRouter();
@@ -79,6 +81,10 @@ export default function Home() {
     }
   }, [hasSchool, schoolId, router]);
 
+  const handleCreatePersonaClick = useCallback(() => {
+    router.push("/dashboard/hiring/candidates/new");
+  }, [router]);
+
   // Handle success callback from CreateCourseDialog
   const handleCourseCreationSuccess = useCallback((courseData: { id: string; name: string }) => {
     if (hasSchool && schoolId) {
@@ -114,6 +120,17 @@ export default function Home() {
 
         {/* Main content */}
         <main className="max-w-6xl mx-auto pt-6 px-8 pb-12">
+          {/* Create Persona Button - Always visible */}
+          <div className="flex justify-center mb-8">
+            <Button
+              onClick={handleCreatePersonaClick}
+              className="bg-white text-black hover:bg-gray-100 px-6 py-3 rounded-full font-medium flex items-center space-x-2"
+            >
+              <UserPlus className="w-5 h-5" />
+              <span>Create Persona</span>
+            </Button>
+          </div>
+
           {/* Loading state */}
           {isLoading && (
             <div className="flex justify-center items-center py-12">
